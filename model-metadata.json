@@ -1,0 +1,193 @@
+{
+  "schemaVersion": 1,
+  "updatedAt": "2026-12-25",
+  "unit": "USD per 1M tokens",
+  "roles": {
+    "architect_planner": {
+      "description": "ゼロからの設計、大規模変更計画、難解なデバッグ（競合状態など）",
+      "primary": "gemini-4-carbon",
+      "alternative": "claude-opus-5-6",
+      "openaiPick": "gpt-6.3-astra",
+      "apiCostPick": "gemini-4-carbon",
+      "thinkingLevel": "high"
+    },
+    "lead_implementer": {
+      "description": "複数ファイルに跨る機能実装、リファクタリング、長文仕様書の分析",
+      "primary": "gemini-4-neon",
+      "alternative": "claude-sonnet-5-6",
+      "openaiPick": "gpt-6.2-sol",
+      "apiCostPick": "gpt-6.2-sol",
+      "thinkingLevel": "medium"
+    },
+    "parallel_worker": {
+      "description": "並列コード検索、ファイル編集、テスト実行・修正の反復ループ",
+      "primary": "gemini-helium",
+      "fallback": "gemini-4-hydrogen",
+      "openaiPick": "gpt-6.2-sol",
+      "apiCostPick": "gpt-6.1-terra",
+      "thinkingLevel": "low"
+    },
+    "fast_fallback": {
+      "description": "単一ファイルの小規模編集、ドキュメント更新、簡単なスクリプト、疎通確認",
+      "primary": "gemini-helium",
+      "fallback": "gemini-4-hydrogen",
+      "apiCostPick": "gemini-helium",
+      "thinkingLevel": "minimal"
+    },
+    "batch_text_ops": {
+      "description": "要約、分類、データ抽出、ログ解析、大量の定型テキスト処理",
+      "primary": "gemini-helium",
+      "openaiPick": "gpt-6-luna",
+      "apiCostPick": "gpt-6-luna",
+      "thinkingLevel": "minimal",
+      "preferBatchApi": true
+    },
+    "code_security_reviewer": {
+      "description": "差分レビュー、脆弱性チェック、微妙なニュアンスを含む仕様の突合",
+      "primary": "claude-opus-5-6",
+      "alternative": "gemini-4-carbon",
+      "openaiPick": "gpt-6.3-astra",
+      "apiCostPick": "claude-opus-5-6",
+      "thinkingLevel": "high"
+    }
+  },
+  "models": {
+    "google": {
+      "gemini-4-carbon": {
+        "tier": "frontier",
+        "inputPer1m": 4.0,
+        "outputPer1m": 20.0,
+        "cachedInputPer1m": 0.2,
+        "contextTokens": 1048576,
+        "thinkingLevels": ["low", "medium", "high"],
+        "plans": ["pro_paid", "ultra", "enterprise"],
+        "notes": "12/1より定価($4/$20)。Argonは12/15に廃止されCarbonへ自動統合"
+      },
+      "gemini-4-neon": {
+        "tier": "flagship",
+        "inputPer1m": 3.0,
+        "outputPer1m": 15.0,
+        "cachedInputPer1m": 0.15,
+        "contextTokens": 524288,
+        "thinkingLevels": ["low", "medium", "high", "xhigh"],
+        "plans": ["pro_paid", "ultra", "enterprise"],
+        "notes": "Orchestratorのデフォルト計画役。実用上の主力"
+      },
+      "gemini-helium": {
+        "tier": "worker",
+        "inputPer1m": 1.5,
+        "outputPer1m": 7.5,
+        "cachedInputPer1m": 0.075,
+        "contextTokens": 1048576,
+        "thinkingLevels": ["minimal", "low", "medium", "high", "xhigh"],
+        "plans": ["free", "plus", "pro", "ultra", "enterprise"],
+        "notes": "2026-12-18 GA。Hydrogen後継。並列サブエージェント第一選択"
+      },
+      "gemini-4-hydrogen": {
+        "tier": "legacy_worker",
+        "inputPer1m": 1.5,
+        "outputPer1m": 7.5,
+        "cachedInputPer1m": 0.075,
+        "contextTokens": 1048576,
+        "thinkingLevels": ["low", "medium", "high", "xhigh"],
+        "plans": ["free", "plus", "pro", "ultra", "enterprise"],
+        "notes": "Helium非対応環境向けのフォールバック"
+      },
+      "gemini-3.8-flash": {
+        "tier": "enterprise_flash",
+        "inputPer1m": 0.75,
+        "outputPer1m": 3.75,
+        "cachedInputPer1m": 0.075,
+        "contextTokens": 1048576,
+        "plans": ["enterprise"],
+        "notes": "2027-01-01に価格改定（値上げ）予定のため新規大量バッチには非推奨"
+      }
+    },
+    "openai": {
+      "gpt-6.3-astra": {
+        "tier": "frontier",
+        "inputPer1m": 8.0,
+        "outputPer1m": 40.0,
+        "cachedInputPer1m": 0.4,
+        "longContextThreshold": 272000,
+        "contextTokens": 1050000,
+        "plans": ["plus", "pro_100", "pro_200", "pro_500", "business"],
+        "notes": "2026-12-11公開。旧6 Astraより20%値下げ。Plus/Proの消費効率も約3倍"
+      },
+      "gpt-6.2-sol": {
+        "tier": "coding",
+        "inputPer1m": 2.0,
+        "outputPer1m": 10.0,
+        "cachedInputPer1m": 0.1,
+        "longContextThreshold": 272000,
+        "contextTokens": 1050000,
+        "plans": ["plus", "pro_100", "pro_200", "pro_500", "business"],
+        "notes": "コーディング・エージェント主力。Pro 200/500はSol WorkでUltrafast対応"
+      },
+      "gpt-6.1-terra": {
+        "tier": "mid",
+        "inputPer1m": 1.0,
+        "outputPer1m": 5.0,
+        "cachedInputPer1m": 0.05,
+        "longContextThreshold": 272000,
+        "contextTokens": 1050000,
+        "plans": ["api"],
+        "notes": "Solの半額で使える中堅APIモデル"
+      },
+      "gpt-6-luna": {
+        "tier": "ultra_low",
+        "inputPer1m": 0.1,
+        "outputPer1m": 0.5,
+        "cachedInputPer1m": 0.01,
+        "longContextThreshold": 272000,
+        "contextTokens": 1050000,
+        "plans": ["free", "go", "plus", "pro_100", "pro_200", "pro_500", "api"],
+        "notes": "最安・超高速。要約・分類・大量バッチ向け"
+      }
+    },
+    "anthropic": {
+      "claude-opus-5-6": {
+        "tier": "frontier",
+        "inputPer1m": 4.0,
+        "outputPer1m": 20.0,
+        "contextTokens": 1000000,
+        "plans": ["pro_paid_nontrial", "ultra", "enterprise"],
+        "notes": "12/21公開（5.5と同単価）。BYOK有効時はAntigravity上で利用不可"
+      },
+      "claude-sonnet-5-6": {
+        "tier": "coding",
+        "inputPer1m": 2.0,
+        "outputPer1m": 10.0,
+        "contextTokens": 1000000,
+        "plans": ["pro_paid_nontrial", "ultra", "enterprise"],
+        "notes": "12/21公開（5.5と同単価）。BYOK有効時はAntigravity上で利用不可"
+      }
+    }
+  },
+  "routingRules": [
+    {
+      "id": "avoid_overkill",
+      "rule": "単純な検索・小規模修正・定型処理に Tier 4 (Carbon / Opus / Astra) を使わない。gemini-helium または gpt-6-luna を使う。"
+    },
+    {
+      "id": "long_context_penalty",
+      "rule": "入力が 272,000 トークンを超える場合、OpenAI 系は Long 料金（1.5〜2倍）がリクエスト全体に適用されるため、1M まで追加課金なしの Google (Gemini 4 / Helium) または Claude を優先する。"
+    },
+    {
+      "id": "byok_fallback",
+      "rule": "user_subscriptions.google.byok_enabled が true の場合、claude-opus-* / claude-sonnet-* は選択せず、gemini-4-carbon / gemini-4-neon にフォールバックする。"
+    },
+    {
+      "id": "plan_gate",
+      "rule": "Google プランが free / plus の場合、carbon / neon / claude は使えないため gemini-helium を選択する。"
+    },
+    {
+      "id": "batch_discount",
+      "rule": "人間が即座に結果を待たない大量処理（評価・分類・バックフィル）は、OpenAI / Gemini ともに Batch API（標準単価の50%オフ）を指定する。"
+    },
+    {
+      "id": "quota_balancing",
+      "rule": "IDE 上の並列開発は Google Antigravity (Neon + Helium) で回し、大量のテキスト処理や Codex 作業は OpenAI 側 (GPT-6.2 Sol / GPT-6 Luna) へ逃がして両社の週次・5時間クォータを温存する。"
+    }
+  ]
+}
